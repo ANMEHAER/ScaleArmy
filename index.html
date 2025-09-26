@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="Frame1" class="outer">
+      <!-- Inner Div -->
+      <div class="inner">
+        <!-- Left Logo -->
+        <div class="logo">SA</div>
+
+        <!-- Hamburger Icon -->
+        <div class="menu-toggle" role="button" tabindex="0" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <!-- Center Menu -->
+        <div class="menu">
+          <a href="#">Home</a>
+          <a href="#">Case Studies</a>
+          <a href="#">Blogs</a>
+          <a href="#">Pricing</a>
+          <a href="#">FAQs</a>
+        </div>
+
+        <!-- Right Button -->
+        <button class="btn">Get Started →</button>
+      </div>
+    </div>
+    <!-- Mobile overlay and right-side drawer menu -->
+    <div class="mobile-overlay" data-close-menu hidden></div>
+
+    <aside id="mobile-menu" class="mobile-menu" aria-hidden="true">
+      <div class="mobile-menu-header">
+        <div class="mobile-logo">SA</div>
+        <button class="mobile-close" aria-label="Close menu" data-close-menu>
+          <span class="close-bar"></span>
+          <span class="close-bar"></span>
+        </button>
+      </div>
+      <nav class="mobile-nav">
+        <ul>
+          <li><a href="#" data-close-menu>Home</a></li>
+          <li><a href="#" data-close-menu>Case Studies</a></li>
+          <li><a href="#" data-close-menu>Blogs</a></li>
+          <li><a href="#" data-close-menu>Pricing</a></li>
+          <li><a href="#" data-close-menu>FAQs</a></li>
+        </ul>
+      </nav>
+      <div class="mobile-cta">
+        <a href="#" class="btn btn-mobile" data-close-menu>Get Started →</a>
+      </div>
+    </aside>
+
+    <script>
+      (function () {
+        var hamburger = document.querySelector('.menu-toggle');
+        var drawer = document.getElementById('mobile-menu');
+        var overlay = document.querySelector('.mobile-overlay');
+        var closeEls = document.querySelectorAll('[data-close-menu]');
+        var OPEN_CLASS = 'open';
+
+        function openMenu() {
+          if (!drawer || !overlay || !hamburger) return;
+          drawer.classList.add(OPEN_CLASS);
+          drawer.setAttribute('aria-hidden', 'false');
+          hamburger.setAttribute('aria-expanded', 'true');
+          hamburger.classList.add('active');
+          overlay.hidden = false;
+          document.body.style.overflow = 'hidden';
+        }
+        function closeMenu() {
+          if (!drawer || !overlay || !hamburger) return;
+          drawer.classList.remove(OPEN_CLASS);
+          drawer.setAttribute('aria-hidden', 'true');
+          hamburger.setAttribute('aria-expanded', 'false');
+          hamburger.classList.remove('active');
+          overlay.hidden = true;
+          document.body.style.overflow = '';
+        }
+        function toggleMenu() {
+          if (drawer && drawer.classList.contains(OPEN_CLASS)) closeMenu(); else openMenu();
+        }
+
+        if (hamburger) {
+          hamburger.addEventListener('click', function (e) { e.stopPropagation(); toggleMenu(); });
+          hamburger.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleMenu(); }
+          });
+        }
+        if (closeEls) {
+          for (var i = 0; i < closeEls.length; i++) {
+            closeEls[i].addEventListener('click', function () { closeMenu(); });
+          }
+        }
+        document.addEventListener('click', function (e) {
+          if (!drawer) return;
+          if (!drawer.classList.contains(OPEN_CLASS)) return;
+          if (!drawer.contains(e.target)) { closeMenu(); }
+        });
+        window.addEventListener('keyup', function (e) { if (e.key === 'Escape') closeMenu(); });
+        window.addEventListener('resize', function () {
+          if (window.innerWidth >= 769) closeMenu();
+        });
+      })();
+    </script>
+  </body>
+</html>
